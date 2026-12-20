@@ -70,7 +70,7 @@ public class EmployeeController {
     public Result<String> logout() {
         return Result.success();
     }
-
+    //添加员工
 
 
     @PostMapping
@@ -79,18 +79,35 @@ public class EmployeeController {
         employeeService.addEmployee(employeeDTO);
         return Result.success();
     }
-
+    //分页查询员工
     @GetMapping("/page")
     public Result<PageResult> pageQuery(EmployeePageQueryDTO employeePageQueryDTO){
         log.info("分页查询员工：{}", employeePageQueryDTO);
         PageResult pageResult = employeeService.pageQuery(employeePageQueryDTO);
         return Result.success(pageResult);
     }
+
+    //修改员工状态
     @PostMapping("/status/{status}")
-    public Result updateStatus(@PathVariable Integer status,Long id){
+    public Result update(@PathVariable Integer status,Long id){
         log.info("更新员工状态：{}{}", status, id);
-        employeeService.updateStatus(status,id);
+        employeeService.update(status,id);
         return Result.success();
     }
+
+    @GetMapping("/{id}")
+    public Result<Employee> getById(@PathVariable Long id){
+        log.info("根据id查询员工：{}", id);
+        Employee employee = employeeService.getById(id);
+        return Result.success(employee);
+    }
+
+    @PutMapping
+    public Result update(@RequestBody EmployeeDTO employeeDTO){
+        log.info("修改员工：{}", employeeDTO);
+        employeeService.update(employeeDTO);
+        return Result.success();
+    }
+
 
 }
