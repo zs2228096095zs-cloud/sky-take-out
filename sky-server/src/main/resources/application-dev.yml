@@ -6,3 +6,9 @@ sky:
     database: sky_take_out
     username: root
     password: zs200621
+  alioss:
+    endpoint: oss-cn-beijing.aliyuncs.com
+    access-key-id: ${SKY_ALIOSS_ACCESS_KEY_ID}
+    access-key-secret: ${SKY_ALIOSS_ACCESS_KEY_SECRET}
+    bucket-name: sky-take-out-bucket-zhangshang
+
